@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forge Fitness | Your Ultimate Fitness Destination</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- N8N Chatbot Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-section {
+            background-image: url('https://placehold.co/1920x1080/2d3748/ffffff?text=Forge+Fitness');
+            background-size: cover;
+            background-position: center;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23);
+        }
+
+        /* --- N8N Chatbot Customization --- */
+        :root {
+            /* PRIMARY BUTTON & ACCENTS */
+            --chat--color-primary: #4ade80; /* Tailwind green-400 */
+            --chat--color-primary-shade-50: #22c55e; /* Tailwind green-500 */
+            --chat--color-primary-shade-100: #16a34a; /* Tailwind green-600 */
+            --chat--color-secondary: #374151; /* Tailwind gray-700, user message background */
+            --chat--color-secondary-shade-50: #1f2937; /* Tailwind gray-800 */
+            
+            --chat--color-dark: #111827; /* Chatbot background, Tailwind gray-900 */
+            --chat--color-light: #f9fafb; /* Bot message text, Tailwind gray-50 */
+            --chat--color-white: #ffffff; /* User message text */
+            --chat--color-typing: #9ca3af; /* Typing indicator, Tailwind gray-400 */
+            --chat--color-disabled: #6b7280; /* Tailwind gray-500 */
+
+            /* Sizing & Spacing */
+            --chat--spacing: 1rem;
+            --chat--border-radius: 0.5rem; /* Consistent with rounded-lg */
+            --chat--transition-duration: 0.3s;
+
+            /* Chat window size (adjust as needed) */
+            --chat--window--width: 400px;
+            --chat--window--height: 600px;
+
+            /* Header */
+            --chat--header--height: auto;
+            --chat--header--padding: var(--chat--spacing);
+            --chat--header--background: var(--chat--color-dark);
+            --chat--header--color: var(--chat--color-light);
+
+            /* Message bubble styles */
+            --chat--message--font-size: 1rem;
+            --chat--message--padding: var(--chat--spacing);
+            --chat--message--border-radius: var(--chat--border-radius);
+            --chat--message--line-height: 1.8;
+
+            --chat--message--bot--background: var(--chat--color-white);
+            --chat--message--bot--color: var(--chat--color-dark);
+            --chat--message--bot--border: none;
+
+            --chat--message--user--background: var(--chat--color-secondary);
+            --chat--message--user--color: var(--chat--color-white);
+            --chat--message--user--border: none;
+
+            --chat--message--pre--background: rgba(0,0,0,0.05);
+
+            /* Chat Toggle Button */
+            --chat--toggle--background: var(--chat--color-primary);
+            --chat--toggle--hover--background: var(--chat--color-primary-shade-50);
+            --chat--toggle--active--background: var(--chat--color-primary-shade-100);
+            --chat--toggle--color: var(--chat--color-white);
+            --chat--toggle--size: 64px;
+
+
+            /* ...keep your previous variables... */
+    --chat--window--background: #111827; /* dark gray-900 */
+    --chat--window--border-radius: 1.25rem; /* extra rounded */
+    --chat--header--background: #4ade80;  /* green-400 for header */
+    --chat--header--color: #111827;       /* dark text (for contrast on green) */
+    --chat--header--border-radius: 1.25rem 1.25rem 0 0; /* rounded at top */
+    --chat--message--border-radius: 1rem; /* extra round for messages */
+    --chat--font-family: 'Inter', sans-serif; /* match your site font */
+
+
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <!-- Header -->
+    <header id="header" class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-2xl font-bold text-green-400">
+                    <i class="fas fa-dumbbell mr-2"></i> FORGE
+                </a>
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="hover:text-green-400 transition-colors">About</a>
+                    <a href="#classes" class="hover:text-green-400 transition-colors">Classes</a>
+                    <a href="#pricing" class="hover:text-green-400 transition-colors">Pricing</a>
+                    <a href="#contact" class="hover:text-green-400 transition-colors">Contact</a>
+                </nav>
+                <a href="#pricing" class="hidden md:inline-block bg-green-500 text-gray-900 font-bold py-2 px-6 rounded-lg hover:bg-green-400 transition-colors cta-button">
+                    Join Now
+                </a>
+                <button id="mobile-menu-button" class="md:hidden text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden">
+            <nav class="flex flex-col items-center space-y-4 p-4">
+                <a href="#about" class="hover:text-green-400 transition-colors">About</a>
+                <a href="#classes" class="hover:text-green-400 transition-colors">Classes</a>
+                <a href="#pricing" class="hover:text-green-400 transition-colors">Pricing</a>
+                <a href="#contact" class="hover:text-green-400 transition-colors">Contact</a>
+                <a href="#pricing" class="bg-green-500 text-gray-900 font-bold py-2 px-6 rounded-lg hover:bg-green-400 transition-colors cta-button">
+                    Join Now
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section h-screen flex items-center justify-center text-center relative">
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="relative z-10 px-4">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-wider mb-4">
+                Forge Your<span class="text-green-400"> Strongest Self</span>
+            </h1>
+            <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-300 mb-8">
+                State-of-the-art equipment, expert trainers, and a community that feels like family. Your fitness journey starts here.
+            </p>
+            <a href="#pricing" class="bg-green-500 text-gray-900 font-bold py-4 px-10 rounded-lg text-lg uppercase hover:bg-green-400 transition-colors cta-button">
+                Become a Member
+            </a>
+        </div>
+    </section>
+
+    <main>
+        <!-- About Us Section -->
+        <section id="about" class="py-20 bg-gray-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold uppercase">Welcome to <span class="text-green-400">Forge Fitness</span></h2>
+                    <div class="w-24 h-1 bg-green-500 mx-auto mt-4"></div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-1/2">
+                        <img src="https://placehold.co/600x400/334155/e2e8f0?text=Our+Facility" alt="Gym Interior" class="rounded-lg shadow-2xl w-full h-auto">
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-semibold mb-4">More Than Just a Gym</h3>
+                        <p class="text-gray-400 mb-4">
+                            At Forge Fitness, we believe that fitness is a journey, not a destination. We've created a supportive and motivating environment where everyone, from absolute beginners to seasoned athletes, can thrive. Our facility is equipped with the latest gear, and our certified trainers are passionate about helping you achieve your personal best.
+                        </p>
+                        <p class="text-gray-400">
+                            We're not just a place to lift weights; we're a community dedicated to building healthier, happier, and stronger lives together.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classes Section -->
+        <section id="classes" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold uppercase">Our <span class="text-green-400">Classes</span></h2>
+                    <div class="w-24 h-1 bg-green-500 mx-auto mt-4"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Class Card 1 -->
+                    <div class="bg-gray-800 rounded-lg overflow-hidden shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://placehold.co/600x400/1e293b/a3e635?text=CrossFit" alt="CrossFit Class" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">CrossFit</h3>
+                            <p class="text-gray-400 mb-4">High-intensity functional training to build strength and conditioning.</p>
+                            <a href="#" class="text-green-400 font-semibold hover:text-green-300">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <!-- Class Card 2 -->
+                    <div class="bg-gray-800 rounded-lg overflow-hidden shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://placehold.co/600x400/1e293b/a3e635?text=Yoga" alt="Yoga Class" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Yoga & Flexibility</h3>
+                            <p class="text-gray-400 mb-4">Improve your balance, flexibility, and mindfulness with our Vinyasa flow classes.</p>
+                            <a href="#" class="text-green-400 font-semibold hover:text-green-300">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                    <!-- Class Card 3 -->
+                    <div class="bg-gray-800 rounded-lg overflow-hidden shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="https://placehold.co/600x400/1e293b/a3e635?text=Weightlifting" alt="Weightlifting Class" class="w-full h-56 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Olympic Weightlifting</h3>
+                            <p class="text-gray-400 mb-4">Master the snatch and clean & jerk with our expert coaches.</p>
+                            <a href="#" class="text-green-400 font-semibold hover:text-green-300">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-20 bg-gray-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold uppercase">Membership <span class="text-green-400">Plans</span></h2>
+                    <div class="w-24 h-1 bg-green-500 mx-auto mt-4"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Pricing Card 1 -->
+                    <div class="bg-gray-900 p-8 rounded-lg text-center border border-gray-700 flex flex-col">
+                        <h3 class="text-2xl font-bold mb-2">Basic</h3>
+                        <p class="text-4xl font-black mb-4">$30<span class="text-lg font-normal text-gray-400">/mo</span></p>
+                        <ul class="text-gray-400 space-y-3 text-left mb-8 flex-grow">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Gym Access</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Basic Equipment</li>
+                            <li><i class="fas fa-times text-red-500 mr-2"></i>Group Classes</li>
+                            <li><i class="fas fa-times text-red-500 mr-2"></i>Personal Trainer</li>
+                        </ul>
+                        <a href="#" class="mt-auto w-full bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors">Choose Plan</a>
+                    </div>
+                    <!-- Pricing Card 2 (Featured) -->
+                    <div class="bg-green-500 p-8 rounded-lg text-center text-gray-900 transform scale-105 shadow-2xl flex flex-col">
+                        <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                        <p class="text-4xl font-black mb-4">$50<span class="text-lg font-normal text-gray-700">/mo</span></p>
+                        <ul class="space-y-3 text-left mb-8 flex-grow">
+                            <li><i class="fas fa-check text-gray-900 mr-2"></i>Gym Access</li>
+                            <li><i class="fas fa-check text-gray-900 mr-2"></i>All Equipment</li>
+                            <li><i class="fas fa-check text-gray-900 mr-2"></i>Unlimited Group Classes</li>
+                            <li><i class="fas fa-times text-red-800 mr-2"></i>Personal Trainer</li>
+                        </ul>
+                        <a href="#" class="mt-auto w-full bg-gray-900 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-800 transition-colors cta-button">Choose Plan</a>
+                    </div>
+                    <!-- Pricing Card 3 -->
+                    <div class="bg-gray-900 p-8 rounded-lg text-center border border-gray-700 flex flex-col">
+                        <h3 class="text-2xl font-bold mb-2">Elite</h3>
+                        <p class="text-4xl font-black mb-4">$80<span class="text-lg font-normal text-gray-400">/mo</span></p>
+                        <ul class="text-gray-400 space-y-3 text-left mb-8 flex-grow">
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Gym Access</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>All Equipment</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>Unlimited Group Classes</li>
+                            <li><i class="fas fa-check text-green-500 mr-2"></i>2x Personal Trainer Sessions</li>
+                        </ul>
+                        <a href="#" class="mt-auto w-full bg-gray-700 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-600 transition-colors">Choose Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold uppercase">What Our <span class="text-green-400">Members Say</span></h2>
+                    <div class="w-24 h-1 bg-green-500 mx-auto mt-4"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-lg">
+                        <p class="text-gray-400 italic mb-4">"Forge Fitness has completely changed my outlook on working out. The community is so supportive and the trainers are top-notch. I've never felt stronger!"</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/50x50/a3e635/1e293b?text=JS" alt="Member" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Jessica Smith</p>
+                                <p class="text-sm text-gray-500">Member since 2022</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-gray-800 p-6 rounded-lg">
+                        <p class="text-gray-400 italic mb-4">"The variety of classes keeps me engaged and motivated. I've hit personal records I never thought possible thanks to the amazing coaching here."</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/50x50/a3e635/1e293b?text=MD" alt="Member" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Mike Davis</p>
+                                <p class="text-sm text-gray-500">Member since 2021</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="bg-gray-800 p-6 rounded-lg">
+                        <p class="text-gray-400 italic mb-4">"From the equipment to the cleanliness, everything is perfect. It's more than a gym, it's my second home. Highly recommend to anyone serious about fitness."</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/50x50/a3e635/1e293b?text=CW" alt="Member" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <p class="font-bold">Chloe Williams</p>
+                                <p class="text-sm text-gray-500">Member since 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-gray-800">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold uppercase">Get In <span class="text-green-400">Touch</span></h2>
+                    <div class="w-24 h-1 bg-green-500 mx-auto mt-4"></div>
+                </div>
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/2 bg-gray-900 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        <div class="space-y-4 text-gray-300">
+                            <p><i class="fas fa-map-marker-alt w-6 text-green-400 mr-2"></i>123 Fitness St, Sydney, NSW 2000</p>
+                            <p><i class="fas fa-phone w-6 text-green-400 mr-2"></i>(02) 1234 5678</p>
+                            <p><i class="fas fa-envelope w-6 text-green-400 mr-2"></i>contact@forgefitness.com.au</p>
+                        </div>
+                        <h3 class="text-2xl font-bold mt-8 mb-4">Opening Hours</h3>
+                        <div class="space-y-2 text-gray-300">
+                           <p><span class="font-semibold w-24 inline-block">Mon - Fri:</span> 5:00 AM - 10:00 PM</p>
+                           <p><span class="font-semibold w-24 inline-block">Saturday:</span> 7:00 AM - 8:00 PM</p>
+                           <p><span class="font-semibold w-24 inline-block">Sunday:</span> 8:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 h-96 lg:h-auto">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3312.839427339241!2d151.2079833152102!3d-33.8674869806563!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12ae401e8b983f%3A0x490c639447d26997!2sSydney%20Opera%20House!5e0!3m2!1sen!2sau!4v1694061212345!5m2!1sen!2sau" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            class="rounded-lg">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="#" class="text-2xl hover:text-green-400 transition-colors"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-2xl hover:text-green-400 transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-2xl hover:text-green-400 transition-colors"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p>&copy; 2025 Forge Fitness. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- N8N Chatbot Script -->
+    <script type="module">
+        import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+        createChat({
+            webhookUrl: 'https://tanya19.app.n8n.cloud/webhook/f0a8b38e-ea8e-407d-92ca-4325be8fed07/chat', // replace with your actual public webhook!
+      target: '#n8n-chat',
+      mode: 'window',
+      showWelcomeScreen: false,
+      initialMessages: [
+        'Welcome to Forge Fitness! 💪',
+        'My name is Flute , what can I help youwith today?'
+      ],
+      i18n: {
+        en: {
+          title: 'Welcome to Forge Fitness',
+        //   subtitle: "Chat with us for menu info, store hours, events, or just to say hi!",
+          footer: '',
+          getStarted: 'New Chat',
+          inputPlaceholder: 'Type your message here...',}}
+        });
+    </script>
+
+    <!-- Page Functionality Script -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Add shadow to header on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+</body>
+</html>
